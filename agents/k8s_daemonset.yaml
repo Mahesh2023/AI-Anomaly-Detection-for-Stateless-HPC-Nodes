@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hpc-health-agent
+  namespace: default
+  labels:
+    app: hpc-health-agent
+spec:
+  selector:
+    matchLabels:
+      app: hpc-health-agent
+  template:
+    metadata:
+      labels:
+        app: hpc-health-agent
+    spec:
+      hostNetwork: true
+      containers:
+      - name: health-agent
+        image: python:3.11-slim
+        command: ["python", "-m", "agents.health_server", "--port", "9100"]
+        ports:
+        - containerPort: 9100
+          hostPort: 9100
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "100m"
+            memory: "128Mi"
+        volumeMounts:
+        - name: proc
+          mountPath: /host/proc
+          readOnly: true
+      volumes:
+      - name: proc
+        hostPath:
+          path: /proc

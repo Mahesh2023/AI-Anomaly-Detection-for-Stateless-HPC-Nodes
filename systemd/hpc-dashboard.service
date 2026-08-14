@@ -1,0 +1,19 @@
+[Unit]
+Description=HPC Anomaly Detection Dashboard
+After=network.target
+Wants=hpc-metrics-exporter.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-
+ExecStart=/usr/bin/python3 dashboard.py --port 8050
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-/.env
+
+[Install]
+WantedBy=multi-user.target

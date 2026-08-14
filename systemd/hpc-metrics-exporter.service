@@ -1,0 +1,18 @@
+[Unit]
+Description=HPC Prometheus Metrics Exporter
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-
+ExecStart=/usr/bin/python3 grafana/metrics_exporter.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-/.env
+
+[Install]
+WantedBy=multi-user.target

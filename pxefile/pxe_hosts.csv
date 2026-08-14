@@ -1,0 +1,12 @@
+profile,group,asset_tag,service_tag,hostname,primary_mac,primary_ip,bmc_mac,bmc_ip
+slurm_control_node_x86_64,grp0,,JXB02Z3,System,00:11:22:33:44:55,,AA:BB:CC:DD:EE:FF,10.0.0.1
+slurm_node_x86_64,grp1,,9YB02Z3,System,00:11:22:33:44:56,,AA:BB:CC:DD:EE:00,10.0.0.2
+slurm_node_x86_64,grp1,,4YB02Z3,System,00:11:22:33:44:57,,AA:BB:CC:DD:EE:01,10.0.0.3
+slurm_node_x86_64,grp1,,FXB02Z3,System,00:11:22:33:44:58,,AA:BB:CC:DD:EE:02,10.0.0.4
+login_compiler_node_x86_64,grp3,,29YSNZ3,System,00:11:22:33:44:59,,AA:BB:CC:DD:EE:03,10.0.0.6
+service_kube_node_x86_64,grp4,,6YG6PZ3,System,00:11:22:33:44:5A,,AA:BB:CC:DD:EE:04,10.0.0.7
+service_kube_control_plane_x86_64,grp5,,49YSNZ3,System,00:11:22:33:44:5B,,AA:BB:CC:DD:EE:05,10.0.0.8
+service_kube_control_plane_x86_64,grp5,,5YG6PZ3,System,00:11:22:33:44:5C,,AA:BB:CC:DD:EE:06,10.0.0.9
+service_kube_control_plane_x86_64,grp5,,C008ZW3,System,00:11:22:33:44:5D,,AA:BB:CC:DD:EE:07,10.0.0.10
+slurm_node_x86_64,grp2,,HF42YW3,System,00:11:22:33:44:5E,,AA:BB:CC:DD:EE:08,10.0.0.11
+login_node_x86_64,grp7,,6YB02Z3,System,00:11:22:33:44:5F,,AA:BB:CC:DD:EE:09,10.0.0.12

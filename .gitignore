@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+venv/
+env/
+
+# Outputs — runtime data, logs, raw results
+outputs/*.log
+outputs/*.tar.gz
+outputs/*.txt
+outputs/latest*.json
+outputs/bmc_inventory_*.json
+outputs/health_raw_*.log
+outputs/stress_raw_*.log
+outputs/stream_raw_*.log
+outputs/predictions.json
+outputs/slurm-*.out
+outputs/slurm-*.err
+outputs/stream_*.json
+outputs/hpl_*.json
+outputs/stress_*.json
+outputs/perftest_*.json
+outputs/result_*.json
+outputs/health_*.json
+
+# AI model weights (large binary files)
+models/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Secrets / keys
+*.pem
+*.key
+*.bak
+*.slurm_bak

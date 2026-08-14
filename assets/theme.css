@@ -1,0 +1,432 @@
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+    --accent: #FF9900;
+    --bg-dark: #0f1b2d;
+    --card-bg: #192537;
+    --card-border: #213a52;
+    --sidebar-bg: #0a1628;
+    --header-bg: #161e2d;
+    --text-primary: #d1d9e2;
+    --text-secondary: #8da8c4;
+    --text-muted: #4a6480;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --info: #3498db;
+}
+
+/* ── AWS Console Dark Theme ─────────────────────────────────── */
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #2d4a6b; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d6090; }
+
+/* ── Sidebar Navigation ──────────────────────────────────────── */
+.nav-link.active {
+    background: rgba(255,153,0,0.10) !important;
+    border-left: 3px solid var(--accent) !important;
+    color: var(--accent) !important;
+    padding-left: 13px !important;
+}
+.nav-link:hover {
+    background: rgba(255,255,255,0.04) !important;
+}
+.nav-pills .nav-link { border-radius: 0; }
+
+/* ── Sidebar section labels ──────────────────────────────────── */
+.sidebar-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 14px 16px 4px;
+    display: block;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────── */
+.aws-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+/* ── Breadcrumb ────────────────────────────────────────────────── */
+.bc-sep { color: #2d4a6b; margin: 0 7px; font-size: 0.82rem; }
+
+/* ── Animations ────────────────────────────────────────────────── */
+@keyframes pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.55; }
+    100% { opacity: 1; }
+}
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Live indicator dot ────────────────────────────────────────── */
+.live-dot {
+    display: inline-block; width: 7px; height: 7px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 1.6s ease-in-out infinite;
+    margin-right: 7px; vertical-align: middle;
+}
+
+/* ── Skeleton shimmer ──────────────────────────────────────────── */
+@keyframes shimmer {
+    0%   { background-position: -600px 0; }
+    100% { background-position:  600px 0; }
+}
+.skeleton-line {
+    height: 13px; border-radius: 4px; margin-bottom: 10px;
+    background: linear-gradient(90deg,
+        var(--card-bg) 25%, var(--card-border) 50%, var(--card-bg) 75%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.8s infinite ease-in-out;
+}
+.skeleton-chart {
+    height: 220px; border-radius: 6px;
+    background: linear-gradient(90deg,
+        var(--card-bg) 25%, var(--card-border) 50%, var(--card-bg) 75%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.8s infinite ease-in-out;
+}
+.skeleton-card {
+    border-radius: 6px; padding: 16px;
+    background: linear-gradient(90deg,
+        var(--card-bg) 25%, var(--card-border) 50%, var(--card-bg) 75%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.8s infinite ease-in-out;
+}
+
+/* ── Spinner ───────────────────────────────────────────────────── */
+@keyframes spin-dot {
+    0%  { content: "\2E0B"; } 10% { content: "\2E19"; } 20% { content: "\2E39"; }
+    30% { content: "\2E38"; } 40% { content: "\2E3C"; } 50% { content: "\2E34"; }
+    60% { content: "\2E26"; } 70% { content: "\2E27"; } 80% { content: "\2E07"; }
+    90% { content: "\2E0F"; }
+}
+.loading-status::before {
+    content: "\2E0B";
+    animation: spin-dot 0.8s steps(10) infinite;
+    margin-right: 6px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* ── Indeterminate progress bar ────────────────────────────────── */
+@keyframes progress-indeterminate {
+    0%   { left: -30%; width: 30%; }
+    50%  { left:  50%; width: 30%; }
+    100% { left: 100%; width: 30%; }
+}
+.progress-bar-animated {
+    position: relative; height: 2px;
+    background: #1b2f44;
+    border-radius: 2px; overflow: hidden; margin: 8px 0;
+}
+.progress-bar-animated::after {
+    content: ""; position: absolute; top: 0; left: -30%;
+    height: 100%; width: 30%; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: progress-indeterminate 1.5s ease-in-out infinite;
+}
+.progress-bar-animated.orange::after {
+    background: linear-gradient(90deg, transparent, var(--warning), transparent);
+}
+.progress-bar-animated.red::after {
+    background: linear-gradient(90deg, transparent, var(--danger), transparent);
+}
+.progress-bar-animated.purple::after {
+    background: linear-gradient(90deg, transparent, #9b59b6, transparent);
+}
+
+/* ── AI stream ─────────────────────────────────────────────────── */
+@keyframes typewriter-reveal {
+    from { max-height: 0; opacity: 0; }
+    to   { max-height: 2000px; opacity: 1; }
+}
+.ai-stream {
+    animation: typewriter-reveal 2s ease-out forwards;
+    overflow: hidden;
+}
+.ai-stream-line {
+    opacity: 0;
+    animation: fade-in-line 0.5s ease forwards;
+}
+@keyframes fade-in-line {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ── Sidebar divider ───────────────────────────────────────────── */
+.sidebar-hr {
+    border: none;
+    border-top: 1px solid #1f3148;
+    margin: 6px 0;
+}
+
+/* ── Status tag pills ──────────────────────────────────────────── */
+.tag-ok   { color: var(--success); background: rgba(46,204,113,0.12);
+            padding: 1px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; }
+.tag-warn { color: var(--warning); background: rgba(243,156,18,0.12);
+            padding: 1px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; }
+.tag-err  { color: var(--danger); background: rgba(231,76,60,0.12);
+            padding: 1px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; }
+
+/* ── Metric stat cards ─────────────────────────────────────────── */
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    transition: box-shadow 0.2s ease;
+}
+.stat-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+}
+.stat-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* ── Dropdown dark-theme overrides ─────────────────────────────── */
+/* Dash dcc.Dropdown uses react-select / react-virtualized-select.
+   These rules ensure all internal elements render correctly on the
+   dark background instead of the default white.                     */
+
+/* Main control (input area) */
+.Select-control {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text-primary) !important;
+}
+.Select.is-focused > .Select-control {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent) !important;
+}
+.Select.is-focused:not(.is-open) > .Select-control {
+    border-color: var(--card-border) !important;
+    box-shadow: none !important;
+}
+
+/* Placeholder */
+.Select-placeholder,
+.Select--single > .Select-control .Select-value {
+    color: var(--text-muted) !important;
+    line-height: 36px !important;
+}
+
+/* Selected value text */
+.Select-value-label {
+    color: var(--text-primary) !important;
+}
+
+/* Multi-value tags */
+.Select--multi .Select-value {
+    background-color: rgba(255, 153, 0, 0.15) !important;
+    border-color: var(--accent) !important;
+    color: var(--text-primary) !important;
+}
+.Select--multi .Select-value-icon {
+    border-right-color: rgba(255, 153, 0, 0.3) !important;
+}
+.Select--multi .Select-value-icon:hover {
+    background-color: rgba(255, 153, 0, 0.25) !important;
+    color: var(--danger) !important;
+}
+.Select--multi .Select-value-label {
+    font-size: 0.78rem !important;
+}
+
+/* Search input */
+.Select-input > input {
+    color: var(--text-primary) !important;
+}
+
+/* Dropdown menu (the options container) */
+.Select-menu-outer {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+    z-index: 1050 !important;
+}
+.Select-menu {
+    background-color: var(--card-bg) !important;
+}
+
+/* Individual options */
+.VirtualizedSelectOption,
+.Select-option {
+    background-color: var(--card-bg) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.82rem !important;
+}
+.VirtualizedSelectOption:hover,
+.Select-option:hover,
+.VirtualizedSelectFocusedOption,
+.Select-option.is-focused {
+    background-color: rgba(255, 153, 0, 0.12) !important;
+    color: var(--text-primary) !important;
+}
+.VirtualizedSelectSelectedOption,
+.Select-option.is-selected {
+    background-color: rgba(255, 153, 0, 0.20) !important;
+    color: var(--accent) !important;
+    font-weight: 600 !important;
+}
+
+/* Clear / arrow indicators */
+.Select-clear-zone {
+    color: var(--text-muted) !important;
+}
+.Select-clear-zone:hover {
+    color: var(--danger) !important;
+}
+.Select-arrow-zone {
+    padding-right: 8px !important;
+}
+.Select-arrow {
+    border-top-color: var(--text-muted) !important;
+}
+
+/* No results message */
+.Select-noresults {
+    background-color: var(--card-bg) !important;
+    color: var(--text-muted) !important;
+    font-size: 0.82rem !important;
+}
+
+/* ── Table overrides ───────────────────────────────────────────── */
+.aws-table th {
+    background: #1d2f44 !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 8px 12px !important;
+    border-bottom: 2px solid var(--card-border) !important;
+}
+.aws-table td {
+    background: transparent !important;
+    color: #c8d4e0 !important;
+    font-size: 0.82rem !important;
+    padding: 7px 12px !important;
+    border-bottom: 1px solid #1a2d42 !important;
+}
+.aws-table tr:hover td { background: rgba(255,255,255,0.03) !important; }
+
+/* ── Sidebar responsive & toggle ──────────────────────────────── */
+#sidebar {
+    transition: width 0.3s ease;
+}
+#main-content,
+#header-bar {
+    transition: margin-left 0.3s ease;
+}
+
+/* Toggle button */
+#sidebar-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 8px 0 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+#sidebar-toggle-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Small screens (<768px): icon-only sidebar */
+@media (max-width: 767px) {
+    #sidebar {
+        width: 40px !important;
+    }
+    #sidebar .sidebar-brand-text,
+    #sidebar .sidebar-section-label,
+    #sidebar .sidebar-hr {
+        display: none !important;
+    }
+    #sidebar .nav-link {
+        font-size: 0 !important;
+        padding: 7px 8px !important;
+        text-align: center !important;
+    }
+    #sidebar .nav-link > span:first-child {
+        font-size: 0.9rem !important;
+        margin-right: 0 !important;
+    }
+    #sidebar #sidebar-cluster-info {
+        display: none !important;
+    }
+    #main-content,
+    #header-bar {
+        margin-left: 40px !important;
+    }
+}
+
+/* Medium screens (768px–1199px): compact sidebar */
+@media (min-width: 768px) and (max-width: 1199px) {
+    #sidebar {
+        width: 180px !important;
+    }
+    #main-content,
+    #header-bar {
+        margin-left: 180px !important;
+    }
+}
+
+/* Collapsed state (via toggle button) — highest specificity */
+#sidebar.sidebar-collapsed {
+    width: 40px !important;
+}
+#sidebar.sidebar-collapsed .sidebar-brand-text,
+#sidebar.sidebar-collapsed .sidebar-section-label,
+#sidebar.sidebar-collapsed .sidebar-hr {
+    display: none !important;
+}
+#sidebar.sidebar-collapsed .nav-link {
+    font-size: 0 !important;
+    padding: 7px 8px !important;
+    text-align: center !important;
+}
+#sidebar.sidebar-collapsed .nav-link > span:first-child {
+    font-size: 0.9rem !important;
+    margin-right: 0 !important;
+}
+#sidebar.sidebar-collapsed #sidebar-cluster-info {
+    display: none !important;
+}
+#sidebar.sidebar-collapsed ~ #main-content {
+    margin-left: 40px !important;
+}
+#sidebar.sidebar-collapsed ~ #header-bar {
+    margin-left: 40px !important;
+}

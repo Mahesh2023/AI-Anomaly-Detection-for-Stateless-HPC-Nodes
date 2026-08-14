@@ -1,0 +1,237 @@
+{
+  "timestamp": "2026-04-04T09:16:20.516360+00:00",
+  "sections": [
+    {
+      "title": "Networking Requirements",
+      "items": [
+        {
+          "name": "OIM dual NIC (public + admin), reachable to LDAP",
+          "status": "fail",
+          "detail": "No UP NICs found"
+        },
+        {
+          "name": "OIM + service nodes: internet access",
+          "status": "warn",
+          "detail": "Internet check returned: "
+        },
+        {
+          "name": "OIM + service nodes: reach PowerScale",
+          "status": "warn",
+          "detail": "NFS not mounted -- cannot test"
+        },
+        {
+          "name": "SLURM nodes SSH reachable",
+          "status": "warn",
+          "detail": "No SLURM nodes found via sinfo"
+        },
+        {
+          "name": "BMC/Admin reachable from OIM",
+          "status": "skip",
+          "detail": "Failed to read PXE mapping: ssh: Could not resolve hostname omnia_core: Name or service not known"
+        },
+        {
+          "name": "NIC config matches network_spec.yml",
+          "status": "fail",
+          "detail": "network_spec.yml not found on OIM"
+        }
+      ]
+    },
+    {
+      "title": "Software & Licensing",
+      "items": [
+        {
+          "name": "RHEL repos (BaseOS/AppStream/CRB) reachable",
+          "status": "warn",
+          "detail": "Could not confirm RHEL repos -- run 'dnf repolist' manually"
+        },
+        {
+          "name": "Slurm repo staged (custom)",
+          "status": "warn",
+          "detail": "No Slurm repo found -- stage Slurm 25.05.2 before deploy"
+        },
+        {
+          "name": "LDMS repo staged",
+          "status": "warn",
+          "detail": "No LDMS repo found -- stage before deploy"
+        },
+        {
+          "name": "Git installed on OIM",
+          "status": "fail",
+          "detail": "git not found"
+        },
+        {
+          "name": "Podman installed on OIM",
+          "status": "pass",
+          "detail": "podman version 5.4.0"
+        },
+        {
+          "name": "MLNX OFED installed/offline path configured",
+          "status": "warn",
+          "detail": "Not detected on OIM"
+        },
+        {
+          "name": "SSL certs stored under /opt/omnia/user-repo-certs/",
+          "status": "warn",
+          "detail": "Directory empty or missing -- store certs and vault them"
+        },
+        {
+          "name": "OME-Advanced + iDRAC telemetry enabled",
+          "status": "skip",
+          "detail": "Failed to read PXE mapping: ssh: Could not resolve hostname omnia_core: Name or service not known"
+        },
+        {
+          "name": "ldms_sampler_password set",
+          "status": "warn",
+          "detail": "ldms_sampler_password not found in omnia_config.yml"
+        }
+      ]
+    },
+    {
+      "title": "Ports & Hardware",
+      "items": [
+        {
+          "name": "Port 22 (SSH) listening",
+          "status": "warn",
+          "detail": "Port 22 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 67 (DHCP) listening",
+          "status": "warn",
+          "detail": "Port 67 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 69 (TFTP) listening",
+          "status": "warn",
+          "detail": "Port 69 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 80 (HTTP) listening",
+          "status": "warn",
+          "detail": "Port 80 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 443 (HTTPS) listening",
+          "status": "warn",
+          "detail": "Port 443 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 623 (IPMI/Redfish) listening",
+          "status": "warn",
+          "detail": "Port 623 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 2222 (Omnia SSH) listening",
+          "status": "warn",
+          "detail": "Port 2222 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 2225 (Omnia SCP) listening",
+          "status": "warn",
+          "detail": "Port 2225 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 5000 (Container Registry) listening",
+          "status": "warn",
+          "detail": "Port 5000 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 5432 (PostgreSQL) listening",
+          "status": "warn",
+          "detail": "Port 5432 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 6443 (K8s API) listening",
+          "status": "warn",
+          "detail": "Port 6443 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 8080 (HTTP Alt) listening",
+          "status": "warn",
+          "detail": "Port 8080 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 8443 (HTTPS Alt) listening",
+          "status": "warn",
+          "detail": "Port 8443 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 9000 (Minio/Monitoring) listening",
+          "status": "warn",
+          "detail": "Port 9000 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 111 (NFS portmap) listening",
+          "status": "warn",
+          "detail": "Port 111 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Port 2049 (NFS) listening",
+          "status": "warn",
+          "detail": "Port 2049 not detected -- may be expected pre-install"
+        },
+        {
+          "name": "Ports summary",
+          "status": "warn",
+          "detail": "0/16 required ports open"
+        },
+        {
+          "name": "BOSS/NVMe card on OIM",
+          "status": "warn",
+          "detail": "No BOSS/NVMe detected via lsblk"
+        },
+        {
+          "name": "OIM root disk >= 50GB",
+          "status": "skip",
+          "detail": "Cannot determine"
+        }
+      ]
+    },
+    {
+      "title": "Pre-Provision Checks",
+      "items": [
+        {
+          "name": "PXE mapping file readable",
+          "status": "fail",
+          "detail": "Failed to read PXE mapping: ssh: Could not resolve hostname omnia_core: Name or service not known"
+        },
+        {
+          "name": "PXE boot active on compute BMCs",
+          "status": "skip",
+          "detail": "Failed to read PXE mapping: ssh: Could not resolve hostname omnia_core: Name or service not known"
+        },
+        {
+          "name": "OME CLI available",
+          "status": "warn",
+          "detail": "omecli/racadm not found on OIM"
+        },
+        {
+          "name": "OME discovery/server import configured",
+          "status": "warn",
+          "detail": "No OME discovery settings found in config"
+        },
+        {
+          "name": "IB fabric (SFM/UFM) health",
+          "status": "skip",
+          "detail": "Cannot determine"
+        },
+        {
+          "name": "Ansible ping connectivity",
+          "status": "warn",
+          "detail": "ansible ping returned no output -- check inventory"
+        },
+        {
+          "name": "Provision readiness",
+          "status": "warn",
+          "detail": "Review all checks above before running ansible-playbook provision.yml"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pass": 1,
+    "fail": 4,
+    "warn": 31,
+    "skip": 5,
+    "total": 41
+  }
+}

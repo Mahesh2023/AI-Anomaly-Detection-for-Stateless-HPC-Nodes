@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "hpc-anomaly-detection"
+version = "6.0.0"
+description = "AI-powered HPC cluster anomaly detection and benchmarking dashboard"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "HPC Dashboard Team"},
+]
+dependencies = [
+    "dash>=2.11.0,<3.0",
+    "dash-bootstrap-components>=1.4.0,<2.0",
+    "plotly>=5.15.0,<6.0",
+    "pandas>=2.0.0",
+    "ClusterShell",
+]
+
+[project.optional-dependencies]
+dotenv = [
+    "python-dotenv>=1.0",
+]
+ai = [
+    "llama-cpp-python>=0.3.0",
+    "huggingface-hub>=0.20.0",
+]
+grafana = [
+    "prometheus-client>=0.17.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+hpc-dashboard = "dashboard:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
+    "SIM",    # flake8-simplify
+    "TCH",    # flake8-type-checking
+]
+ignore = [
+    "E402",   # module import not at top (intentional — path setup, conditional imports)
+    "E501",   # line too long (handled by formatter)
+    "E701",   # multiple statements on one line (used for compact dict/try patterns)
+    "E741",   # ambiguous variable names (l, I, O — used in loop variables)
+    "B008",   # function call in default argument
+    "SIM105", # suppressible-exception (contextlib.suppress less readable here)
+    "SIM108", # ternary operator
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E722", "F841"]  # legacy scripts — bare except, unused vars
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "config", "state", "settings"]

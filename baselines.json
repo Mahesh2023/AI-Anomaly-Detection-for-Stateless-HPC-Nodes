@@ -1,0 +1,25 @@
+{
+    "_comment": "Performance baselines for automated pass/fail. Values are per-node minimums.",
+    "_hardware": "AMD EPYC 9745 (256 threads), 754GB DDR5, HDR100 InfiniBand",
+    "stress": {
+        "cpu_multicore_ms": {"max": 5000, "description": "sysbench CPU multi-core elapsed (lower is better)"},
+        "cpu_singlecore_ms": {"max": 800, "description": "sysbench CPU single-core elapsed (lower is better)"},
+        "disk_write_mbps": {"min": 500, "description": "Sequential write throughput"},
+        "disk_read_mbps": {"min": 1000, "description": "Sequential read throughput"},
+        "disk_4k_iops": {"min": 10000, "description": "Random 4K IOPS"},
+        "mem_512mb_ms": {"max": 600, "description": "Memory throughput 512MB (lower is better)"}
+    },
+    "stream": {
+        "copy_mbs": {"min": 100000, "description": "STREAM Copy bandwidth (MB/s)"},
+        "scale_mbs": {"min": 100000, "description": "STREAM Scale bandwidth (MB/s)"},
+        "add_mbs": {"min": 100000, "description": "STREAM Add bandwidth (MB/s)"},
+        "triad_mbs": {"min": 100000, "description": "STREAM Triad bandwidth (MB/s)"}
+    },
+    "hpl": {
+        "gflops": {"min": 1000, "description": "HPL LINPACK GFlops"}
+    },
+    "ib_bandwidth": {
+        "write_bw_gbs": {"min": 10, "description": "IB write bandwidth (GB/s)"},
+        "read_bw_gbs": {"min": 10, "description": "IB read bandwidth (GB/s)"}
+    }
+}

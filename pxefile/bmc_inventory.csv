@@ -1,0 +1,13 @@
+ip,profile,group
+10.0.0.1,slurm_control_node_x86_64,grp0
+10.0.0.2,slurm_node_x86_64,grp1
+10.0.0.3,slurm_node_x86_64,grp1
+10.0.0.4,slurm_node_x86_64,grp1
+10.0.0.5,service_kube_node_x86_64,grp4
+10.0.0.6,login_compiler_node_x86_64,grp3
+10.0.0.7,service_kube_node_x86_64,grp4
+10.0.0.8,service_kube_control_plane_x86_64,grp5
+10.0.0.9,service_kube_control_plane_x86_64,grp5
+10.0.0.10,service_kube_control_plane_x86_64,grp5
+10.0.0.11,slurm_node_x86_64,grp2
+10.0.0.12,login_node_x86_64,grp7

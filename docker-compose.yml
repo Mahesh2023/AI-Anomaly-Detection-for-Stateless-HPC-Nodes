@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # HPL Benchmark Container
+  hpl-benchmark:
+    build:
+      context: ./containers/hpl
+      dockerfile: Dockerfile
+    container_name: hpl-benchmark-gb200
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - OMP_NUM_THREADS=1
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - ./outputs:/benchmark/outputs
+      - ./logs:/benchmark/logs
+    working_dir: /benchmark
+    networks:
+      - benchmark-network
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    profiles:
+      - hpl
+      - all
+
+  # STREAM Benchmark Container
+  stream-benchmark:
+    build:
+      context: ./containers/stream
+      dockerfile: Dockerfile
+    container_name: stream-benchmark-gb200
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - OMP_NUM_THREADS=1
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - ./outputs:/benchmark/outputs
+      - ./logs:/benchmark/logs
+    working_dir: /benchmark
+    networks:
+      - benchmark-network
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+    profiles:
+      - stream
+      - all
+
+  # Combined Benchmark Runner (optional)
+  benchmark-runner:
+    build:
+      context: ./containers/runner
+      dockerfile: Dockerfile
+    container_name: benchmark-runner-gb200
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    volumes:
+      - ./outputs:/benchmark/outputs
+      - ./logs:/benchmark/logs
+      - ./scripts:/benchmark/scripts
+    working_dir: /benchmark
+    networks:
+      - benchmark-network
+    depends_on:
+      - hpl-benchmark
+      - stream-benchmark
+    profiles:
+      - runner
+      - all
+
+networks:
+  benchmark-network:
+    driver: bridge
+
+volumes:
+  benchmark-outputs:
+    driver: local
+  benchmark-logs:
+    driver: local

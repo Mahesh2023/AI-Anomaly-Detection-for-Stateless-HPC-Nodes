@@ -1,0 +1,40 @@
+# Prometheus configuration for HPC cluster monitoring.
+# Scrapes the metrics_exporter.py running on the OIM node.
+
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+scrape_configs:
+  # HPC dashboard metrics exporter (reads JSON outputs)
+  - job_name: "hpc_exporter"
+    static_configs:
+      - targets: ["localhost:9101"]
+        labels:
+          cluster: "hpc"
+          source: "dashboard"
+
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Node exporter on compute nodes (uncomment and add your nodes)
+  # - job_name: "node_exporter"
+  #   static_configs:
+  #     - targets:
+  #       - "slurmnode1:9100"
+  #       - "slurmnode2:9100"
+  #       - "slurmnode3:9100"
+
+  # NVIDIA DCGM exporter for GPU metrics (uncomment if dcgm-exporter is deployed)
+  # - job_name: "dcgm_exporter"
+  #   static_configs:
+  #     - targets:
+  #       - "slurmnode1:9400"
+  #       - "slurmnode2:9400"
+
+  # SLURM exporter (uncomment if prometheus-slurm-exporter is deployed)
+  # - job_name: "slurm_exporter"
+  #   static_configs:
+  #     - targets: ["your-slurm-controller:9341"]

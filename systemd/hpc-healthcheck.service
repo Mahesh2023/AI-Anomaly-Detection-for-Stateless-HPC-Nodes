@@ -1,0 +1,12 @@
+[Unit]
+Description=HPC Cluster Health Check
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-
+ExecStart=/usr/bin/python3 submit_healthcheck.py
+StandardOutput=journal
+StandardError=journal
+EnvironmentFile=-/home/mahesh/AI-Anomaly-Detection-for-Stateless-HPC-Nodes-/.env
